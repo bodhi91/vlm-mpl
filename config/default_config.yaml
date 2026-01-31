@@ -1,0 +1,80 @@
+# Multi-Agent Macro Placement Framework Configuration
+# ===================================================
+
+# Workflow Configuration
+workflow:
+  max_group_iterations: 5      # Maximum iterations for group placement refinement
+  max_macro_iterations: 10     # Maximum iterations for macro placement refinement
+  max_total_iterations: 50     # Maximum total workflow iterations
+
+# Placement Constraints
+constraints:
+  io_keepout_min: 20.0         # Minimum IO keepout distance (μm)
+  io_keepout_max: 30.0         # Maximum IO keepout distance (μm)
+  channel_width: 20.0          # Required channel width between stacks (μm)
+  high_fanout_threshold: 100   # Nets with fanout > this are filtered
+  boundary_margin: 20.0        # Margin from core boundary (μm)
+
+# Stacking Rules
+stacking:
+  vertical_same_width_gap: 0.0    # Gap for same-width vertical stacking (μm)
+  horizontal_back_to_back_gap: 0.0  # Gap for back-to-back pairs (μm)
+  inter_stack_channel: 20.0       # Channel between different stacks (μm)
+
+# Orientation Rules
+orientations:
+  valid:
+    - "R0"
+    - "MX"
+    - "MY"
+    - "R180"
+  back_to_back_pairs:
+    - ["R0", "MY"]
+    - ["MX", "R180"]
+
+# Transformation Rules for Similar Groups
+transforms:
+  mirror_y:
+    R0: "MY"
+    MY: "R0"
+    MX: "R180"
+    R180: "MX"
+  mirror_x:
+    R0: "MX"
+    MX: "R0"
+    MY: "R180"
+    R180: "MY"
+  rotate_180:
+    R0: "R180"
+    R180: "R0"
+    MX: "MY"
+    MY: "MX"
+
+# Claude Configuration
+claude:
+  timeout: 1800                # Timeout for Claude CLI calls (30 minutes)
+  output_format: "text"        # Output format (text, json, stream-json)
+  model: null                  # Model override (null = use default)
+
+# Visualization Configuration
+visualization:
+  dpi: 150                     # DPI for saved images
+  figure_size: [14, 14]        # Figure size for group visualizations
+  macro_figure_size: [16, 16]  # Figure size for macro visualizations
+  group_colors:
+    - "#1f77b4"  # Blue
+    - "#ff7f0e"  # Orange
+    - "#2ca02c"  # Green
+    - "#d62728"  # Red
+    - "#9467bd"  # Purple
+    - "#8c564b"  # Brown
+    - "#e377c2"  # Pink
+    - "#7f7f7f"  # Gray
+    - "#bcbd22"  # Yellow-green
+    - "#17becf"  # Cyan
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: null                   # Log file path (null = console only)

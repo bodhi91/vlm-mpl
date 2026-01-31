@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Jupyter / misc
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Logs / outputs
+output/
+scratch/
+*.log
+
+# Test caches
+.pytest_cache/
+.mypy_cache/

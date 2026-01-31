@@ -1,0 +1,25 @@
+# Multi-Agent Macro Placement Framework Requirements
+
+# Core dependencies
+pyyaml>=6.0.1          # Configuration management
+numpy>=1.24.0          # Numerical operations
+pandas>=2.0.0          # CSV parsing and data manipulation
+
+# Visualization
+matplotlib>=3.7.0      # Plotting and visualization
+Pillow>=10.0.0         # Image processing
+
+# Utilities
+networkx>=3.1          # Graph operations for connectivity analysis
+scipy>=1.11.0          # Spatial operations (KDTree for overlap detection)
+
+# Testing
+pytest>=7.4.0          # Testing framework
+pytest-cov>=4.1.0      # Coverage reporting
+
+# Type checking
+mypy>=1.5.0            # Static type checking
+
+# Code quality
+black>=23.7.0          # Code formatting
+isort>=5.12.0          # Import sorting
